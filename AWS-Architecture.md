@@ -1,5 +1,5 @@
 # AWS Infrastructure & Architecture
-
+For this project it was my first time deploying an app to AWS from scratch and it was a good learning opportunity to do so, I could have just deployed it using AWS Amplify and AWS App runner but that would have been too easy. Here is what I came up with in the end.
 ## AWS Architecture
 
 ![AWS (2019) horizontal framework](https://github.com/user-attachments/assets/60490304-5390-46bb-bc72-a93f371cf6af)
@@ -49,3 +49,21 @@ flowchart LR
     class ALB_SG,EC2_SG sgGroup;
     class ALB_IN,ALB_OUT,EC2_IN,EC2_OUT rules;
 ```
+## Frontend Deployment
+The frontend is served through Amazon S3 bucket storage with CloudFront acting as the content delivery network (CDN). This setup provides efficient distribution and handles domain configuration. The implementation was straightforward with no significant challenges.
+
+## Backend Infrastructure
+The backend presented some interesting technical challenges, primarily around securing communications. Since the frontend uses HTTPS, it requires secure communication with the backend to avoid mixed-content issues.
+The core backend service is a containerized Spring Boot application running on an EC2 instance. While getting the basic service running was straightforward, implementing secure HTTPS communication required additional consideration.
+For HTTPS implementation, I explored two main approaches:
+
+1. Direct SSL certificate installation on the EC2 instance using Let's Encrypt
+2. Application Load Balancer (ALB) with built-in SSL termination
+
+I initially chose the ALB approach as it allowed for faster deployment and represents a production-grade solution. However, the associated costs have led me to consider alternatives for securing the EC2 instance directly.
+## Domain Configuration
+The domain management setup includes:
+- Domain registration through GoDaddy
+- DNS management transferred to AWS Route 53
+- SSL certificates provided by Amazon Certificate Manager
+This configuration centralizes most infrastructure management within AWS while maintaining secure connections throughout the application.
