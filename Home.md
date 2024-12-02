@@ -13,3 +13,23 @@ This project serves as both a practical weather service and an educational examp
 - Modern UI: React-based frontend with intuitive design
 - Developer Friendly: Comprehensive API documentation via Swagger
 - Cloud Ready: Complete AWS deployment configuration with Terraform
+## Architecture Diagram
+```mermaid
+---
+title: Application Architecture
+---
+flowchart LR
+    FE[React Frontend] <--> BE[Backend Server]
+    BE --> RC[(Redis Cache)]
+    BE <--> API[External API Server]
+    
+    classDef frontend fill:#61DAFB,stroke:#282C34,color:#000000
+    classDef server fill:#90CAF9,stroke:#1976D2,color:#000000
+    classDef cache fill:#FFAB91,stroke:#E64A19,color:#000000
+    classDef api fill:#A5D6A7,stroke:#388E3C,color:#000000
+    
+    class FE frontend
+    class BE server
+    class RC cache
+    class API api
+```
