@@ -4,7 +4,7 @@ WeatherBridge is a modern weather API wrapper service that seamlessly connects a
 This project serves as both a practical weather service and an educational example of modern web application architecture.
 ## Quick Links
 ### 🚀 [Development Setup Guide](https://github.com/ahmed-marzook/Weather-Bridge/wiki/Development-Setup-Guide)
-### 🔧 [Backend Technical Stack]()
+### 🔧 [Backend Technical Stack](https://github.com/ahmed-marzook/Weather-Bridge/wiki/Backend-Technical-Stack)
 ### 💻 [Frontend Technical Stack]()
 ### ☁️ [AWS & CI/CD](https://github.com/ahmed-marzook/Weather-Bridge/wiki/AWS-&-CI-CD)
 ## Key Features
