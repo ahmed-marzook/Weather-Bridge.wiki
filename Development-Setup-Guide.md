@@ -1,5 +1,3 @@
-# Development Setup Guide
-
 ## Local Environment Setup
 
 ### Prerequisites Installation
