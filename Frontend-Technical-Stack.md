@@ -1,5 +1,3 @@
-# Frontend Technical Stack
-
 ## Core Technologies
 
 ### React Setup
