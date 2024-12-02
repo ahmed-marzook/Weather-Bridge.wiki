@@ -13,6 +13,10 @@ This project serves as both a practical weather service and an educational examp
 - Modern UI: React-based frontend with intuitive design
 - Developer Friendly: Comprehensive API documentation via Swagger
 - Cloud Ready: Complete AWS deployment configuration with Terraform
+## Deployed Links
+Frontend Link: https://weather-bridge.kaizenflow.dev/
+
+Backend Link: https://api.weather-bridge.kaizenflow.dev/
 ## Architecture Diagram
 ```mermaid
 ---
