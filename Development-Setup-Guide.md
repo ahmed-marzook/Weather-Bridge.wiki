@@ -46,38 +46,23 @@
    ```
 
 2. **Environment Variables**
-   Create a `.env` file in the root directory:
+   Setup Environment Variables in your IDE
    ```env
    VISUAL_CROSSING_API_KEY=your_api_key_here
-   REDIS_HOST=localhost
-   REDIS_PORT=6379
-   ```
-
-### Redis Setup
-
-1. **Using Docker Compose**
-   ```bash
-   # Start Redis container
-   docker-compose up -d redis
-   
-   # Verify Redis is running
-   docker ps
-   ```
-
-2. **Redis Configuration**
-   ```yaml
-   # docker-compose.yml redis configuration
-   redis:
-     image: redis:latest
-     ports:
-       - "6379:6379"
-     volumes:
-       - redis-data:/data
    ```
 
 ### Application Setup
 
-1. **Backend Setup**
+1. **Redis Setup**
+   ```bash
+   # Start Redis container
+   docker-compose up -d
+
+   # Verify Redis is running
+   docker ps
+   ```
+
+2. **Backend Setup**
    ```bash
    # Build application
    ./gradlew build
@@ -89,7 +74,7 @@
    ./gradlew bootRun
    ```
 
-2. **Frontend Setup**
+3. **Frontend Setup**
    ```bash
    # Navigate to frontend directory
    cd frontend
@@ -123,35 +108,3 @@ git config user.email "your.email@example.com"
 cp pre-commit.sample .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
-
-## Troubleshooting Guide
-
-### Common Issues
-
-1. **Redis Connection Issues**
-   ```bash
-   # Check Redis status
-   docker ps | grep redis
-   
-   # Redis CLI connection test
-   docker exec -it redis redis-cli ping
-   ```
-
-2. **Gradle Build Failures**
-   ```bash
-   # Clean and rebuild
-   ./gradlew clean build
-   
-   # Check dependencies
-   ./gradlew dependencies
-   ```
-
-3. **Node.js/NPM Issues**
-   ```bash
-   # Clear NPM cache
-   npm cache clean --force
-   
-   # Reinstall dependencies
-   rm -rf node_modules
-   npm install
-   ```
