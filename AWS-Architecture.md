@@ -1,4 +1,3 @@
-# AWS Infrastructure & Architecture
 For this project it was my first time deploying an app to AWS from scratch and it was a good learning opportunity to do so, I could have just deployed it using AWS Amplify and AWS App runner but that would have been too easy. Here is what I came up with in the end.
 ## AWS Architecture
 
