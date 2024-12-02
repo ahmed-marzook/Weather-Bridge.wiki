@@ -1,4 +1,3 @@
-# CI/CD Pipelines
 ## Overview
 Our continuous integration and deployment pipeline is built using GitHub Actions, with infrastructure managed through Terraform.
 Initial Infrastructure Setup
