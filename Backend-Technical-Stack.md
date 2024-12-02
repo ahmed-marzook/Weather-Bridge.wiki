@@ -8,175 +8,88 @@
   - Spring WebFlux for reactive programming
   - Spring Cache with Redis
   - Spring Security
-  - Spring AOP for cross-cutting concerns
 
-### Java 21 Features
-- Record classes for DTOs
-- Pattern matching for switch
-- Text blocks for SQL queries
-- Virtual threads for improved scalability
+### Java
+- Version: 21
+- Development Requirements:
+  - JDK 21 or higher
+  - Gradle 8.5+
+  - Compatible IDE with Java 21 support
 
-## API Implementation
+### Redis
+- Version: latest
+- Features utilized:
+  - First-level caching: Spring Cache with Redis
+  - Cache eviction policies based on time and capacity
 
-### WebClient Configuration
-```java
-@Configuration
-public class WebClientConfig {
-    @Bean
-    public WebClient webClient() {
-        return WebClient.builder()
-            .baseUrl("https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/")
-            .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-            .build();
-    }
-}
-```
-
-### Redis Cache Implementation
-```java
-@Configuration
-@EnableCaching
-public class RedisConfig {
-    @Bean
-    public RedisCacheManager cacheManager(RedisConnectionFactory connectionFactory) {
-        RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig()
-            .entryTtl(Duration.ofHours(1))
-            .serializeKeysWith(RedisSerializationContext.SerializationPair
-                .fromSerializer(new StringRedisSerializer()))
-            .serializeValuesWith(RedisSerializationContext.SerializationPair
-                .fromSerializer(new GenericJackson2JsonRedisSerializer()));
-        
-        return RedisCacheManager.builder(connectionFactory)
-            .cacheDefaults(config)
-            .build();
-    }
-}
-```
-
-### Error Handling
-```java
-@ControllerAdvice
-public class GlobalExceptionHandler {
-    @ExceptionHandler(WeatherApiException.class)
-    public ResponseEntity<ErrorResponse> handleWeatherApiException(WeatherApiException ex) {
-        ErrorResponse error = new ErrorResponse(
-            HttpStatus.BAD_REQUEST.value(),
-            ex.getMessage(),
-            LocalDateTime.now()
-        );
-        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
-    }
-}
-```
-
-## Data Models
-
-### Weather DTO
-```java
-public record WeatherResponse(
-    String location,
-    Double temperature,
-    Double humidity,
-    String description,
-    LocalDateTime timestamp
-) {}
-```
-
-## Service Layer Implementation
-
-### Weather Service
-```java
-@Service
-@Slf4j
-public class WeatherService {
-    private final WebClient webClient;
+## Backend Archtecture
+```mermaid
+---
+title: Backend Flow Diagram
+---
+flowchart LR
+    BE[Backend Server] --> RC[(Redis Cache)]
+    BE <--> API[External API Server]
     
-    @Cacheable(value = "weather", key = "#location")
-    public Mono<WeatherResponse> getWeather(String location) {
-        return webClient.get()
-            .uri(uriBuilder -> buildWeatherUri(uriBuilder, location))
-            .retrieve()
-            .bodyToMono(WeatherResponse.class)
-            .doOnError(error -> log.error("Error fetching weather data", error))
-            .cache(Duration.ofMinutes(30));
-    }
-}
-```
-
-## Testing Strategy
-
-### Unit Tests
-```java
-@SpringBootTest
-class WeatherServiceTest {
-    @MockBean
-    private WebClient webClient;
+    classDef server fill:#90CAF9,stroke:#1976D2,color:#000000
+    classDef cache fill:#FFAB91,stroke:#E64A19,color:#000000
+    classDef api fill:#A5D6A7,stroke:#388E3C,color:#000000
     
-    @Autowired
-    private WeatherService weatherService;
-    
-    @Test
-    void testGetWeather() {
-        // Test implementation
-    }
-}
+    class BE server
+    class RC cache
+    class API api
+```
+## Docker Configuration
+
+### Build and Publish Process
+1. Prerequisites:
+   - Docker installed (20.10.x or higher)
+   - Docker Hub account with write access
+   - Logged in to Docker Hub (`docker login`)
+
+2. Building the Image:
+```bash
+# Build with specific version and latest tag
+docker build . \
+    --file Dockerfile \
+    --tag kaizenflow/weather-bridge-server:<VERSION-NUMBER> \
+    --tag kaizenflow/weather-bridge-server:latest
 ```
 
-### Integration Tests
-```java
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class WeatherControllerIntegrationTest {
-    @Autowired
-    private WebTestClient webTestClient;
-    
-    @Test
-    void testWeatherEndpoint() {
-        // Test implementation
-    }
-}
+3. Publishing to Docker Hub:
+```bash
+# Push specific version
+docker push kaizenflow/weather-bridge:<VERSION-NUMBER>
+
+# Push latest tag
+docker push kaizenflow/weather-bridge-server:latest
 ```
 
-## Performance Optimization
-
-### Caching Strategy
-- First-level caching: Spring Cache with Redis
-- Second-level caching: WebClient response caching
-- Cache eviction policies based on time and capacity
-
-### Connection Pooling
-```java
-@Configuration
-public class DatabaseConfig {
-    @Bean
-    public ConnectionPool connectionPool() {
-        return ConnectionPool.builder()
-            .maxSize(10)
-            .maxIdleTime(Duration.ofMinutes(30))
-            .build();
-    }
-}
+### Deployment Configuration
+1. Basic Run Configuration:
+```bash
+docker run -d \
+    --name weather-bridge-server \
+    -e VISUAL_CROSSING_API_KEY=****** \
+    -e SERVER_PORT=8080 \
+    -p 80:8080 \
+    --restart unless-stopped \
+    kaizenflow/weather-bridge-server:latest
 ```
 
-## Monitoring and Logging
-
-### Actuator Configuration
-```yaml
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,metrics,prometheus
-  endpoint:
-    health:
-      show-details: always
+2. Production Run Configuration:
+```bash
+docker run -d \
+    --name weather-bridge-server \
+    -e VISUAL_CROSSING_API_KEY=****** \
+    -p 8080:8080 \
+    --restart unless-stopped \
+    --health-cmd="curl -f http://localhost:8080/actuator/health || exit 1" \
+    --health-interval=30s \
+    --health-timeout=10s \
+    --health-retries=3 \
+    kaizenflow/weather-bridge-server:latest
 ```
 
-### Logging Configuration
-```yaml
-logging:
-  level:
-    root: INFO
-    com.weatherbridge: DEBUG
-  pattern:
-    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
-```
+### Environment Variables
+- `VISUAL_CROSSING_API_KEY`: API key for external weather service
