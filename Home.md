@@ -5,7 +5,7 @@ This project serves as both a practical weather service and an educational examp
 ## Quick Links
 ### 🚀 [Development Setup Guide](https://github.com/ahmed-marzook/Weather-Bridge/wiki/Development-Setup-Guide)
 ### 🔧 [Backend Technical Stack](https://github.com/ahmed-marzook/Weather-Bridge/wiki/Backend-Technical-Stack)
-### 💻 [Frontend Technical Stack]()
+### 💻 [Frontend Technical Stack](https://github.com/ahmed-marzook/Weather-Bridge/wiki/Frontend-Technical-Stack)
 ### ☁️ [AWS & CI/CD](https://github.com/ahmed-marzook/Weather-Bridge/wiki/AWS-&-CI-CD)
 ## Key Features
 - Real-time Weather Data: Direct integration with Visual Crossing API
