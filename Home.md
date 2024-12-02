@@ -6,7 +6,7 @@ This project serves as both a practical weather service and an educational examp
 ### 🚀 [Development Setup Guide](https://github.com/ahmed-marzook/Weather-Bridge/wiki/Development-Setup-Guide)
 ### 🔧 [Backend Technical Stack]()
 ### 💻 [Frontend Technical Stack]()
-### ☁️ [AWS & Terraform Infrastructure]()
+### ☁️ [AWS & CI/CD](https://github.com/ahmed-marzook/Weather-Bridge/wiki/AWS-&-CI-CD)
 ## Key Features
 - Real-time Weather Data: Direct integration with Visual Crossing API
 - Performance Optimized: Redis caching for improved response times
