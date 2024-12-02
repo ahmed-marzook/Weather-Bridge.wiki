@@ -28,7 +28,7 @@
 title: Backend Flow Diagram
 ---
 flowchart LR
-    BE[Backend Server] --> RC[(Redis Cache)]
+    BE[Backend Server] <--> RC[(Redis Cache)]
     BE <--> API[External API Server]
     
     classDef server fill:#90CAF9,stroke:#1976D2,color:#000000
